@@ -60,47 +60,30 @@
 
       environment.systemPackages =
         [
-          # GNU programs non-existing in macOS
-          pkgs.watch
-          pkgs.wget
-          pkgs.wdiff
-
-          # GNU programs whose BSD counterpart is installed in macOS
+          # GNU Utilities
           pkgs.coreutils
-          pkgs.binutils
           pkgs.diffutils
-          pkgs.ed
           pkgs.findutils
           pkgs.gawk
-          pkgs.indent
+          pkgs.gnugrep
+          pkgs.gnumake
           pkgs.gnused
           pkgs.gnutar
-          pkgs.which
-          pkgs.gnugrep
           pkgs.gzip
-          pkgs.screen
+          pkgs.which
 
-          # GNU programs existing in macOS which are outdated
+          # Utilities
           pkgs.bash
-          pkgs.patch
+          pkgs.curl
           pkgs.less
-          pkgs.m4
-          pkgs.gnumake
-          pkgs.nano
-          pkgs.bison
-
-          # BSD programs existing in macOS which are outdated
-          pkgs.flex
-
-          # Other common/preferred programs in GNU/Linux distributions
           pkgs.libressl
-          pkgs.file
           pkgs.openssh
-          pkgs.perl
+          pkgs.patch
           pkgs.rsync
-          pkgs.zip
-          pkgs.unzip
-          pkgs.vim
+          pkgs.tree
+          pkgs.watch
+          pkgs.wdiff
+          pkgs.wget
 
           # Essentials
           pkgs.neovim
@@ -114,40 +97,35 @@
           pkgs.stow
           pkgs.tlrc
           pkgs.dua
-          pkgs.wezterm.terminfo
 
-          # Development
-          pkgs.ccusage
-          pkgs.claude-code
-          pkgs.docker
-          pkgs.gh
-          pkgs.opencode
-
+          # Dependencies
           pkgs.libiconv
           pkgs.pkg-config
           pkgs.tree-sitter
+          pkgs.wezterm.terminfo
 
           # Version Control Systems
           pkgs.git
           pkgs.git-filter-repo
-          pkgs.lazygit
           pkgs.jujutsu
+          pkgs.lazygit
           pkgs.lazyjj
 
           # Python
-          pkgs.python3
-          pkgs.uv
-          pkgs.ruff
           pkgs.basedpyright
+          pkgs.python3
+          pkgs.ruff
+          pkgs.uv
 
           # JavaScript / TypeScript
-          pkgs.nodejs_22
-          pkgs.pnpm
           pkgs.bun
-          pkgs.vtsls
+          pkgs.nodejs_22
           pkgs.oxfmt
+          pkgs.pnpm
+          pkgs.vtsls
 
           # Rust
+          pkgs.cargo-edit
           pkgs.rustup
 
           # C / C++
@@ -158,8 +136,8 @@
 
           # Lua
           pkgs.lua
-          pkgs.luarocks
           pkgs.lua-language-server
+          pkgs.luarocks
           pkgs.stylua
 
           # YAML
@@ -176,6 +154,11 @@
           pkgs.tdl
           pkgs.yt-dlp
 
+          pkgs.ccusage
+          pkgs.claude-code
+          pkgs.docker
+          pkgs.gh
+          pkgs.opencode
           pkgs.xdg-ninja
         ];
 
@@ -207,8 +190,8 @@
           # Development
           "imhex"
           "magpie-app"
-          "orbstack"
           "openchamber"
+          "orbstack"
           "termius"
           "utm"
           "visual-studio-code"
@@ -229,9 +212,9 @@
           "snipaste"
 
           # Fonts
-          "font-unbounded"
           "font-cal-sans"
           "font-satoshi"
+          "font-unbounded"
 
           "1password"
           "aegisub"
