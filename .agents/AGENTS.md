@@ -3,7 +3,7 @@
 ## Code Design
 
 - Always make the best decisions to enhance: **user experience, developer experience, and agency experience**.
-- Aim for the simplest resulting codebase that fully meets current requirements, measured after the change rather than by the size of the diff. When a local fix would add special cases, duplicated logic, or workarounds, restructure the affected code so the requirement fits naturally. Add abstractions, configuration, and extension mechanisms ONLY for concrete requirements.
+- Aim for the simplest resulting codebase that fully meets current requirements, measured after the change rather than by the size of the diff. Add abstractions, configuration, and extension mechanisms ONLY for concrete requirements.
 - Keep components modular and concerns clearly separated. Extract functions to express distinct responsibilities, remove duplication, or hide implementation details.
 - Judge complexity across callers and the complete workflow, not by line count. Wrappers that only forward calls need a concrete benefit.
 - Keep decisions and their required dependencies within the same responsibility boundary. Callers should supply only information relevant to the operation.
@@ -17,7 +17,8 @@
 
 ### Final Design
 - **Design the final implementation as if the current requirements had been known from the start.**
-- Proactively refactor existing code when doing so improves the design. Prefer a larger change that leaves a coherent design over a minimal patch that leaves accumulated workarounds.
+- Proactively refactor existing code when doing so improves the design. When a local fix would add special cases, duplicated logic, or workarounds, restructure the affected code so the requirement fits naturally.
+- Refactoring covers the affected code, its callers, and code written earlier in the task. It is within the scope of every change and takes precedence over any preference for minimal diffs. When the coherent design reaches beyond that scope, propose it and ask instead of falling back to a patch.
 - Do not preserve backward compatibility. Remove obsolete paths instead of adding compatibility layers, fallbacks, or migrations.
 - Keep code, tests, and documentation for meaningful behavior of the final design. Remove content that exists **only because of superseded requirements or intermediate implementation steps**, including revision instructions and modification history.
 - When excluding content from the final product, omit the content, statements, and assertions announcing its exclusion.
