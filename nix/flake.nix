@@ -232,6 +232,7 @@
           "telegram-desktop"
           "tencent-meeting"
           "tuxera-ntfs"
+          "veracrypt"
 
           "open-tap/casks/cinecred"
           "open-tap/casks/qbittorrent"
