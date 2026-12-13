@@ -109,6 +109,7 @@
           pkgs.jujutsu
           pkgs.lazygit
           pkgs.lazyjj
+          pkgs.subversion
 
           # Python
           pkgs.basedpyright
@@ -224,6 +225,7 @@
           "feishu"
           "handbrake-app"
           "iina"
+          "macfuse"
           "notion"
           "obs"
           "pearcleaner"

@@ -34,9 +34,9 @@ List all declarations to add, remove, or change, grouped by logical structure. S
 > // function unloadConfig(config: Config): boolean;  // removed
 > ```
 
-For each related file, derive the declaration order from the file's roles and main processing flow, independent of its existing order: group related definitions by role, and order functions to follow the main processing flow, e.g. constructors - public interfaces - internal implementation; entry points - processing stages - supporting helpers. Then compare the derived order with the existing order and reorder every declaration whose position differs.
+For each related file, derive the declaration order for coherent top-to-bottom reading, independent of its existing order: group related definitions by role, and order functions to follow the main processing flow, e.g. constructors - public interfaces - internal implementation; entry points - processing stages - supporting helpers. Reorder every existing declaration whose position differs from the derived order.
 
-Show the complete declaration order, connecting declarations with →, and state the reason in terms of the roles and processing flow that determine it. Bold changed declarations and label additions, removals, modifications, or reorders. Group nested members under their enclosing type; uninvolved internal members may be omitted. Organize declarations into logical groups and collapse unchanged groups.
+Show the complete declaration order, connecting declarations with →, and state the reason in terms of the roles and processing flow that determine it. Bold changed declarations and label additions, removals, modifications, or reorders. Group nested members under their enclosing type while uninvolved internal members may be omitted. Organize declarations into logical groups and collapse unchanged groups.
 
 > Example:
 >
@@ -54,8 +54,8 @@ List test declarations to add, remove, or change, grouped by logical structure. 
 
 Implement the confirmed design with two separate subagents under the same working tree: one writes the implementation code and the other writes the tests. Give each subagent the corresponding confirmed design, declaration orders, and scope, and instruct it not to read the other's code. Make documentation changes yourself.
 
-After both subagents finish, review the diff against the confirmed design, run the tests, and fix each mismatch between the implementation and the tests at its cause by sending follow-up instructions to the responsible subagent. Extract the actual declaration order of each changed file, compare it with the confirmed order, and derive the order again with the stage 2 rules for each file that gained declarations during implementation.
+After both subagents finish, review the diff against the confirmed design, run the tests, and fix each mismatch between the implementation and the tests at its cause by sending follow-up instructions to the responsible subagent. Also compare and fix the mismatches between the declaration order of each changed file and the confirmed order.
 
-When additional signature changes are needed within the confirmed architecture and task scope, proceed and record the reasons. When the architecture or task scope needs to change, return to the corresponding design stage and wait for user direction.
+When additional signature changes are needed within the confirmed architecture and task scope, proceed and record the reasons. For each file that gained declarations during implementation, derive and adjust their order again with the stage 2 rules. When the architecture or task scope needs to change, return to the corresponding design stage and wait for user direction.
 
-After implementation, review and report the result and every signature change beyond the final confirmed stage 2 and stage 3 designs, with final orders extracted from the resulting files.
+After implementation, review and report the result, every signature, and any order change beyond the final confirmed stage 2 and stage 3 designs.
