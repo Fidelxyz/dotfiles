@@ -32,14 +32,28 @@ vim.api.nvim_create_autocmd({ "FileType" }, {
 })
 
 -- Auto save and load view
+local function is_file_buffer(buf)
+    return vim.bo[buf].buftype == "" and vim.api.nvim_buf_get_name(buf) ~= ""
+end
+
 vim.api.nvim_create_augroup("AutoView", {})
 vim.api.nvim_create_autocmd("BufWinLeave", {
     group = "AutoView",
-    command = "silent! mkview",
+    callback = function(args)
+        if is_file_buffer(args.buf) then
+            vim.cmd("silent! mkview")
+        end
+    end,
+    desc = "Save view of file buffers",
 })
 vim.api.nvim_create_autocmd("BufWinEnter", {
     group = "AutoView",
-    command = "silent! loadview",
+    callback = function(args)
+        if is_file_buffer(args.buf) then
+            vim.cmd("silent! loadview")
+        end
+    end,
+    desc = "Load view of file buffers",
 })
 vim.opt.viewoptions = "cursor,folds"
 
