@@ -213,6 +213,8 @@
 
           # Fonts
           "font-cal-sans"
+          "font-harmonyos-sans"
+          "font-harmonyos-sans-sc"
           "font-satoshi"
           "font-unbounded"
 
