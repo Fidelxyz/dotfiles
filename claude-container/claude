@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+: "${CLAUDE_CONFIG_DIR:?}"
+
+options=(
+  --rm
+  --interactive
+  --init
+  --pull=never
+  --cap-drop=ALL
+  --security-opt=no-new-privileges
+  --volume "$CLAUDE_CONFIG_DIR:$CLAUDE_CONFIG_DIR"
+  --workdir "$PWD"
+  --label com.docker.compose.project=claude-code
+  --label "directory=$PWD"
+)
+
+if [[ -t 0 ]]; then
+  options+=(--tty)
+fi
+
+for name in \
+  $(compgen -e CLAUDE_) \
+  $(compgen -e ANTHROPIC_) \
+  API_TIMEOUT_MS \
+  DISABLE_AUTO_COMPACT \
+  ENABLE_TOOL_SEARCH \
+  MAX_MCP_OUTPUT_TOKENS
+do
+  options+=(--env "$name")
+done
+
+exec docker run "${options[@]}" claude-code "$@"
