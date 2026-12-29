@@ -155,7 +155,6 @@
           pkgs.yt-dlp
 
           pkgs.ccusage
-          pkgs.claude-code
           pkgs.docker
           pkgs.gh
           pkgs.opencode
